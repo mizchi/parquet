@@ -2,6 +2,13 @@
 
 All notable changes to this project should be documented in this file.
 
+## [0.2.3] - 2026-12-02
+
+### Changed
+
+- Updated the `moonbitlang/x` and `mizchi/duckdb` dependencies for MoonBit 1.0 RC.
+- Updated deprecated syntax and regenerated the public interfaces.
+
 ## [0.2.2] - 2026-09-24
 
 ### Changed
