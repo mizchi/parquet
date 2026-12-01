@@ -8,7 +8,7 @@ import {
 // Values
 pub fn new_column(String, ColumnType, Repetition) -> Column
 
-pub fn new_parquet_columnar_file(Array[Column], Array[ParquetColumnData], Int, String?) -> ParquetColumnarFile
+pub fn new_parquet_columnar_file(Array[Column], Array[ParquetColumnData], Int32, String?) -> ParquetColumnarFile
 
 pub fn new_parquet_file(Array[Column], Array[Array[Value]], String?) -> ParquetFile
 
@@ -25,11 +25,12 @@ pub fn write_bytes(ParquetFile) -> Bytes raise ParquetError
 pub fn write_file(String, ParquetFile) -> Unit raise ParquetError
 
 // Errors
+#derive(Eq, @debug.Debug)
 pub(all) suberror ParquetError {
   InvalidData(String)
   Unsupported(String)
   Io(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn ParquetError::equal(Self, Self) -> Bool
 pub fn ParquetError::not_equal(Self, Self) -> Bool
 pub fn ParquetError::output(Self, &Logger) -> Unit
@@ -38,11 +39,12 @@ pub fn ParquetError::to_string(Self) -> String
 pub impl Show for ParquetError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub struct Column {
   name : String
   column_type : ColumnType
   repetition : Repetition
-} derive(Eq, @debug.Debug)
+}
 pub fn Column::column_type(Self) -> ColumnType
 pub fn Column::equal(Self, Self) -> Bool
 pub fn Column::name(Self) -> String
@@ -53,6 +55,7 @@ pub fn Column::to_repr(Self) -> @debug.Repr
 pub fn Column::to_string(Self) -> String
 pub impl Show for Column
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ColumnType {
   Boolean
   Int32
@@ -62,7 +65,7 @@ pub(all) enum ColumnType {
   Double
   String
   Binary
-} derive(Eq, @debug.Debug)
+}
 pub fn ColumnType::equal(Self, Self) -> Bool
 pub fn ColumnType::not_equal(Self, Self) -> Bool
 pub fn ColumnType::output(Self, &Logger) -> Unit
@@ -70,11 +73,12 @@ pub fn ColumnType::to_repr(Self) -> @debug.Repr
 pub fn ColumnType::to_string(Self) -> String
 pub impl Show for ColumnType
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ParquetColumnData {
   Values(Array[Value])
   BooleanValues(Array[Bool])
-  Int32Values(Array[Int])
-  NullableInt32Values(Array[Int?])
+  Int32Values(Array[Int32])
+  NullableInt32Values(Array[Int32?])
   Int64Values(Array[Int64])
   NullableInt64Values(Array[Int64?])
   TimestampMicrosValues(Array[Int64])
@@ -85,22 +89,23 @@ pub(all) enum ParquetColumnData {
   NullableUtf8Values(Array[Bytes?])
   BinaryValues(Array[Bytes])
   NullableBinaryValues(Array[Bytes?])
-} derive(Eq, @debug.Debug)
+}
 pub fn ParquetColumnData::equal(Self, Self) -> Bool
-pub fn ParquetColumnData::length(Self) -> Int
+pub fn ParquetColumnData::length(Self) -> Int32
 pub fn ParquetColumnData::not_equal(Self, Self) -> Bool
 pub fn ParquetColumnData::output(Self, &Logger) -> Unit
 pub fn ParquetColumnData::to_repr(Self) -> @debug.Repr
 pub fn ParquetColumnData::to_string(Self) -> String
 pub impl Show for ParquetColumnData
 
+#derive(@debug.Debug)
 pub struct ParquetColumnarFile {
   columns : Array[Column]
   column_data : Array[ParquetColumnData]
-  row_count : Int
+  row_count : Int32
   mut column_values_cache : Array[Array[Value]]?
   created_by : String?
-} derive(@debug.Debug)
+}
 pub fn ParquetColumnarFile::column_data(Self) -> Array[ParquetColumnData]
 pub fn ParquetColumnarFile::column_values(Self) -> Array[Array[Value]]
 pub fn ParquetColumnarFile::columns(Self) -> Array[Column]
@@ -108,37 +113,39 @@ pub fn ParquetColumnarFile::created_by(Self) -> String?
 pub fn ParquetColumnarFile::equal(Self, Self) -> Bool
 pub fn ParquetColumnarFile::not_equal(Self, Self) -> Bool
 pub fn ParquetColumnarFile::output(Self, &Logger) -> Unit
-pub fn ParquetColumnarFile::row_count(Self) -> Int
+pub fn ParquetColumnarFile::row_count(Self) -> Int32
 pub fn ParquetColumnarFile::to_repr(Self) -> @debug.Repr
 pub fn ParquetColumnarFile::to_string(Self) -> String
 pub impl Eq for ParquetColumnarFile
 pub impl Show for ParquetColumnarFile
 
+#derive(@debug.Debug)
 pub struct ParquetFile {
   columns : Array[Column]
-  row_count : Int
+  row_count : Int32
   column_data : Array[ParquetColumnData]
   mut rows_cache : Array[Array[Value]]?
   created_by : String?
-} derive(@debug.Debug)
+}
 pub fn ParquetFile::column_data(Self) -> Array[ParquetColumnData]
 pub fn ParquetFile::columns(Self) -> Array[Column]
 pub fn ParquetFile::created_by(Self) -> String?
 pub fn ParquetFile::equal(Self, Self) -> Bool
 pub fn ParquetFile::not_equal(Self, Self) -> Bool
 pub fn ParquetFile::output(Self, &Logger) -> Unit
-pub fn ParquetFile::row_count(Self) -> Int
+pub fn ParquetFile::row_count(Self) -> Int32
 pub fn ParquetFile::rows(Self) -> Array[Array[Value]]
 pub fn ParquetFile::to_repr(Self) -> @debug.Repr
 pub fn ParquetFile::to_string(Self) -> String
 pub impl Eq for ParquetFile
 pub impl Show for ParquetFile
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Repetition {
   Required
   Optional
   Repeated
-} derive(Eq, @debug.Debug)
+}
 pub fn Repetition::equal(Self, Self) -> Bool
 pub fn Repetition::not_equal(Self, Self) -> Bool
 pub fn Repetition::output(Self, &Logger) -> Unit
@@ -146,9 +153,10 @@ pub fn Repetition::to_repr(Self) -> @debug.Repr
 pub fn Repetition::to_string(Self) -> String
 pub impl Show for Repetition
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Value {
   Boolean(Bool)
-  Int32(Int)
+  Int32(Int32)
   Int64(Int64)
   TimestampMicros(Int64)
   Float(Float)
@@ -156,7 +164,7 @@ pub(all) enum Value {
   String(String)
   Binary(Bytes)
   Null
-} derive(Eq, @debug.Debug)
+}
 pub fn Value::equal(Self, Self) -> Bool
 pub fn Value::not_equal(Self, Self) -> Bool
 pub fn Value::output(Self, &Logger) -> Unit

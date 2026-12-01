@@ -1,4 +1,5 @@
 ///|
+#derive(Eq, Debug)
 pub(all) enum ColumnType {
   Boolean
   Int32
@@ -8,7 +9,7 @@ pub(all) enum ColumnType {
   Double
   String
   Binary
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ColumnType with Eq::{not_equal, equal}
@@ -35,11 +36,12 @@ pub impl Show for ColumnType with fn output(self, logger) {
 pub extend ColumnType with Show::{to_string, output}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Repetition {
   Required
   Optional
   Repeated
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Repetition with Eq::{not_equal, equal}
@@ -61,9 +63,10 @@ pub impl Show for Repetition with fn output(self, logger) {
 pub extend Repetition with Show::{to_string, output}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum Value {
   Boolean(Bool)
-  Int32(Int)
+  Int32(Int32)
   Int64(Int64)
   TimestampMicros(Int64)
   Float(Float)
@@ -71,7 +74,7 @@ pub(all) enum Value {
   String(String)
   Binary(Bytes)
   Null
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Value with Eq::{not_equal, equal}
@@ -98,11 +101,12 @@ pub impl Show for Value with fn output(self, logger) {
 pub extend Value with Show::{to_string, output}
 
 ///|
+#derive(Eq, Debug)
 pub(all) enum ParquetColumnData {
   Values(Array[Value])
   BooleanValues(Array[Bool])
-  Int32Values(Array[Int])
-  NullableInt32Values(Array[Int?])
+  Int32Values(Array[Int32])
+  NullableInt32Values(Array[Int32?])
   Int64Values(Array[Int64])
   NullableInt64Values(Array[Int64?])
   TimestampMicrosValues(Array[Int64])
@@ -113,7 +117,7 @@ pub(all) enum ParquetColumnData {
   NullableUtf8Values(Array[Bytes?])
   BinaryValues(Array[Bytes])
   NullableBinaryValues(Array[Bytes?])
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParquetColumnData with Eq::{not_equal, equal}
@@ -160,7 +164,7 @@ pub impl Show for ParquetColumnData with fn output(self, logger) {
 pub extend ParquetColumnData with Show::{to_string, output}
 
 ///|
-pub fn ParquetColumnData::length(self : ParquetColumnData) -> Int {
+pub fn ParquetColumnData::length(self : ParquetColumnData) -> Int32 {
   match self {
     Values(values) => values.length()
     BooleanValues(values) => values.length()
@@ -180,7 +184,10 @@ pub fn ParquetColumnData::length(self : ParquetColumnData) -> Int {
 }
 
 ///|
-fn ParquetColumnData::value_at(self : ParquetColumnData, index : Int) -> Value {
+fn ParquetColumnData::value_at(
+  self : ParquetColumnData,
+  index : Int32,
+) -> Value {
   match self {
     Values(values) => values[index]
     BooleanValues(values) => Value::Boolean(values[index])
@@ -240,9 +247,9 @@ fn rows_to_column_data(
 
 ///|
 fn materialize_rows(
-  column_count : Int,
+  column_count : Int32,
   column_data : Array[ParquetColumnData],
-  row_count : Int,
+  row_count : Int32,
 ) -> Array[Array[Value]] {
   let rows : Array[Array[Value]] = Array::makei(row_count, fn(_) {
     Array::make(column_count, Null)
@@ -264,11 +271,12 @@ fn materialize_column_values(
 }
 
 ///|
+#derive(Eq, Debug)
 pub struct Column {
   name : String
   column_type : ColumnType
   repetition : Repetition
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend Column with Eq::{not_equal, equal}
@@ -311,13 +319,14 @@ pub fn Column::repetition(self : Column) -> Repetition {
 }
 
 ///|
+#derive(Debug)
 pub struct ParquetFile {
   columns : Array[Column]
-  row_count : Int
+  row_count : Int32
   column_data : Array[ParquetColumnData]
   mut rows_cache : Array[Array[Value]]?
   created_by : String?
-} derive(Debug)
+}
 
 ///|
 pub fn new_parquet_file(
@@ -340,7 +349,7 @@ pub fn ParquetFile::columns(self : ParquetFile) -> Array[Column] {
 }
 
 ///|
-pub fn ParquetFile::row_count(self : ParquetFile) -> Int {
+pub fn ParquetFile::row_count(self : ParquetFile) -> Int32 {
   self.row_count
 }
 
@@ -395,19 +404,20 @@ pub impl Show for ParquetFile with fn output(self, logger) {
 pub extend ParquetFile with Show::{to_string, output}
 
 ///|
+#derive(Debug)
 pub struct ParquetColumnarFile {
   columns : Array[Column]
   column_data : Array[ParquetColumnData]
-  row_count : Int
+  row_count : Int32
   mut column_values_cache : Array[Array[Value]]?
   created_by : String?
-} derive(Debug)
+}
 
 ///|
 pub fn new_parquet_columnar_file(
   columns : Array[Column],
   column_data : Array[ParquetColumnData],
-  row_count : Int,
+  row_count : Int32,
   created_by : String?,
 ) -> ParquetColumnarFile {
   { columns, column_data, row_count, column_values_cache: None, created_by, }
@@ -442,7 +452,7 @@ pub fn ParquetColumnarFile::column_values(
 }
 
 ///|
-pub fn ParquetColumnarFile::row_count(self : ParquetColumnarFile) -> Int {
+pub fn ParquetColumnarFile::row_count(self : ParquetColumnarFile) -> Int32 {
   self.row_count
 }
 

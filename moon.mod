@@ -3,8 +3,8 @@ name = "mizchi/parquet"
 version = "0.2.2"
 
 import {
-  "moonbitlang/x@0.5.5",
-  "mizchi/duckdb@0.6.4",
+  "moonbitlang/x@0.5.9",
+  "mizchi/duckdb@0.6.6",
 }
 
 readme = "README.md"
