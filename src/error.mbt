@@ -1,9 +1,10 @@
 ///|
+#derive(Eq, Debug)
 pub(all) suberror ParquetError {
   InvalidData(String)
   Unsupported(String)
   Io(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParquetError with Eq::{not_equal, equal}
